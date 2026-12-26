@@ -6,9 +6,17 @@ import subprocess
 import time
 import urllib.request
 
+import shutil
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LLAMA_SERVER = r"C:\model_lab\llama_cpp\llama-server.exe"
-QWEN4_MODEL = r"C:\qwen4_35b_a3b_engine\models\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+LLAMA_SERVER = (
+    os.path.join(ROOT, "runtime", "llama-server.exe")
+    if os.path.isfile(os.path.join(ROOT, "runtime", "llama-server.exe"))
+    else (shutil.which("llama-server.exe") or r"C:\model_lab\llama_cpp\llama-server.exe")
+)
+QWEN4_MODEL = os.path.join(
+    ROOT, "models", "UD-IQ3_XXS", "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+)
 PORT = 8098
 BASE_URL = f"http://127.0.0.1:{PORT}"
 

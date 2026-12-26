@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -18,8 +19,14 @@ from predictive_addon_bench.lookahead_prefetch import MarkovLookaheadPrefetcher 
 from predictive_addon_bench.neural_sleep_kv import NeuralSleepKVManager  # noqa: E402
 from predictive_addon_bench.task_muscle_memory import MuscleMemoryManager  # noqa: E402
 
-LLAMA_SERVER = r"C:\model_lab\llama_cpp\llama-server.exe"
-QWEN4_MODEL = r"C:\qwen4_35b_a3b_engine\models\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+LLAMA_SERVER = (
+    os.path.join(ROOT, "runtime", "llama-server.exe")
+    if os.path.isfile(os.path.join(ROOT, "runtime", "llama-server.exe"))
+    else (shutil.which("llama-server.exe") or r"C:\model_lab\llama_cpp\llama-server.exe")
+)
+QWEN4_MODEL = os.path.join(
+    ROOT, "models", "UD-IQ3_XXS", "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+)
 PORT = 8099
 BASE_URL = f"http://127.0.0.1:{PORT}"
 
