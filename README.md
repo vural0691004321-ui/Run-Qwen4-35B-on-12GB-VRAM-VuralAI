@@ -1,10 +1,12 @@
-# Run Qwen 4 35B-A3B on 12 GB VRAM — 41–50 t/s & -40% RAM (by VuralAI)
+# 🚀 YENİ MİMARİ: 35B Qwen 4'ü Sadece 12 GB VRAM'de 50 t/s Hızla Çalıştırın (by VuralAI)
 
-> **⚡ OLLAMA GEREKTİRMEZ (STANDALONE MOTOR) | 🚀 133.4 t/s Prompt • 41.0 t/s Üretim • 50.2 t/s `LayerSyncSlot` Paralel MoE • -40.4% RAM Tasarrufu**
+### *Ollama Yok. VRAM Yetmezliği (OOM) Yok. Standart Offload'dan 1.91x Daha Hızlı & %40 Daha Az RAM.*
+
+> **🔥 NEDEN YENİ?** Klasik `Ollama` / `llama.cpp` offload sistemleri GPU ile CPU'yu sırayla çalıştırıp RTX 3060'ı %21 yükte bekletirken; **VuralAI** tarafından geliştirilen yeni **`LayerSyncSlot` Çift Akışlı Motor + Engram-on-NVMe + Yazarken Ön-Isıtma** mimarisi bu darboğazı kırarak **133.4 t/s Prompt • 41.0–50.2 t/s Üretim • 15.63x TTFT Hızlanması** ve **-40.4% RAM Tasarrufu** sağlar.
 >
-> **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
+> **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu yeni motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
 >
-> **🛠️ Tek Tıkla / Sıfır Müdahale Kurulum:** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve model dosyalarını otomatik indirir, dosya yollarını kendisi ayarlar ve sunucuyu başlatır.
+> **⚡ Tek Tıkla / Sıfır Müdahale Kurulum:** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve model dosyalarını otomatik indirir, dosya yollarını kendisi ayarlar ve sunucuyu başlatır.
 
 **Qwen 4 35B-A3B** (35B MoE Core / 3B Active + 20B Engram N-gram Table + 2B MTP Layer) mimarisi için tüketici donanımında (**RTX 3060 12 GB VRAM / 32 GB RAM / NVMe SSD**) yüksek verimlilikle çalışmak üzere tasarlanmış, **kendi gömülü hafif orkestratörüne sahip** çıkarım motorudur.
 
