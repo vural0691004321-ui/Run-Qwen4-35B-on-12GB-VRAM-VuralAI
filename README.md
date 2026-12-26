@@ -1,8 +1,10 @@
-# Run Qwen 4 35B-A3B on 12 GB VRAM (by VuralAI)
+# Run Qwen 4 35B-A3B on 12 GB VRAM — 41–50 t/s & -40% RAM (by VuralAI)
 
-> **⚡ OLLAMA GEREKTİRMEZ (STANDALONE MOTOR):** Bu proje **kendi gömülü hafif motoruna, kendi 3 katmanlı bellek/uzman yöneticisine ve kendi OpenAI uyumlu HTTP sunucusuna** sahiptir. **Ollama, LM Studio veya harici bir arayüze ihtiyaç duymaz.**
+> **⚡ OLLAMA GEREKTİRMEZ (STANDALONE MOTOR) | 🚀 133.4 t/s Prompt • 41.0 t/s Üretim • 50.2 t/s `LayerSyncSlot` Paralel MoE • -40.4% RAM Tasarrufu**
 >
-> **🚀 Tek Tıkla / Sıfır Müdahale Kurulum:** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve model dosyalarını otomatik indirir, dosya yollarını kendisi ayarlar ve sunucuyu başlatır.
+> **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
+>
+> **🛠️ Tek Tıkla / Sıfır Müdahale Kurulum:** `start_vuralai.bat` dosyasına çift tıklayın (veya `python setup_and_run.py` çalıştırın). Eksik CUDA motorunu ve model dosyalarını otomatik indirir, dosya yollarını kendisi ayarlar ve sunucuyu başlatır.
 
 **Qwen 4 35B-A3B** (35B MoE Core / 3B Active + 20B Engram N-gram Table + 2B MTP Layer) mimarisi için tüketici donanımında (**RTX 3060 12 GB VRAM / 32 GB RAM / NVMe SSD**) yüksek verimlilikle çalışmak üzere tasarlanmış, **kendi gömülü hafif orkestratörüne sahip** çıkarım motorudur.
 
