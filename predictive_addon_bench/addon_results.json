@@ -1,0 +1,53 @@
+{
+  "qwen4_load_s": 14.79,
+  "lookahead_prefetch": {
+    "total_accesses": 64000,
+    "reactive_misses": 50391,
+    "lookahead_hits": 22168,
+    "lookahead_misses": 41832,
+    "hit_rate_pct": 34.64,
+    "reactive_pcie_stall_ms": 3998.31,
+    "lookahead_pcie_stall_ms": 3319.19,
+    "pcie_wait_reduction_pct": 16.99
+  },
+  "muscle_memory": {
+    "domains_tested": [
+      "kodlama",
+      "elektronik_ariza",
+      "icerik_planlama"
+    ],
+    "cold_warmup_misses": 3802,
+    "muscle_memory_misses": 556,
+    "cold_ttft_stall_ms": 307.96,
+    "muscle_memory_ttft_stall_ms": 45.04,
+    "ttft_stall_reduction_pct": 85.37
+  },
+  "neural_sleep_kv": {
+    "active_tokens": 6144,
+    "compressed_old_tokens": 5632,
+    "vram_before_mb": 576.0,
+    "vram_after_mb": 327.84,
+    "vram_saved_mb": 248.16,
+    "vram_reduction_pct": 43.08,
+    "sleep_compress_ms": 15.29
+  },
+  "incremental_prefill": {
+    "prompt_tokens": 62,
+    "baseline_enter_ttft_ms": 1052.87,
+    "incremental_enter_ttft_ms": 67.38,
+    "incremental_cached_tokens": 58,
+    "warmed_domains_from_keywords": [
+      "kodlama"
+    ],
+    "ttft_speedup_x": 15.63,
+    "ttft_reduction_pct": 93.6,
+    "backspace_test": {
+      "edit_ttft_and_gen_ms": 2341.95,
+      "prefix_cached_tokens": 0,
+      "recomputed_suffix_tokens": 42,
+      "gen_tps": 41.48,
+      "output_matches_mosfet_topic": true,
+      "output_preview": "MOSFET surucu devrelerinde gate direnci kullanilmasinin temel amaci, MOSFET'in gate-source kapasitesinin (Cgs) kontrolu ve surum akiminin sinirlandirilmasidir. Bu sayede, MOSFET'in acma ve kapama sureleri kontrol altina "
+    }
+  }
+}

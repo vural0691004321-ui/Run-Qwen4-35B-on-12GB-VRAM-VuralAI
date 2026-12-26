@@ -58,3 +58,22 @@ python -m qwen4_engine.server --port 8095 --ctx 8192
 * **Geliştirici:** VuralAI
 * **Web & Ticari Lisans İletişim:** **[www.vuralai.com](https://www.vuralai.com)**
 * **Lisans:** [VuralAI Non-Commercial License v1.0](LICENSE) — Ticari kullanım yasaktır.
+
+
+---
+
+## Deneysel Öngörülü Katmanlar (`predictive_addon_bench/`)
+
+Mevcut Baseline motoruna ek olarak 4 deneysel öngörülü optimizasyon katmanı eklendi ve test edildi:
+
+![Addon Comparison](predictive_addon_bench/addon_comparison.png)
+
+| Katman / Yapılandırma | TTFT (ms) | Decode (t/s) | Tepe VRAM / Tasarruf | PCIe/NVMe & Hit/Miss Etkisi |
+| :--- | ---: | ---: | :--- | :--- |
+| **Baseline (`Qwen4-35B-A3B`)** | 1052.9 ms | 41.99 t/s | 10.75 GB VRAM | Reaktif uzman yükleme (`50391` miss) |
+| **+1. Katman-Arası Öngörücü (Markov N+1/N+2)** | 1052.9 ms | 42.56 t/s | 10.75 GB VRAM | **%34.64** hit, PCIe bekleme **-%16.99** |
+| **+2. Kas Hafızası (Görev Sabitleme)** | -85.4% stall | 41.99 t/s | 3 Profil (`profiles.json`) | Soğuk miss `3802` → **`556`** |
+| **+3. Nöral Uyku (KV-Cache Q8→Q4)** | — | 41.99 t/s | **-248.2 MB (-%43.08)** | 6K bağlamda uzun sohbet VRAM koruması |
+| **+4. Yazarken Ön-Isıtma (Incremental + Backspace)** | **`67.4 ms`** (**15.63x**) | 41.48 t/s | Gerçek `Qwen4-35B-A3B` testi | Backspace: `42` token yeniden hesaplandı, **MOSFET çıktısı hatasız** |
+
+Detaylar: [predictive_addon_bench/ADDON_SUMMARY.md](predictive_addon_bench/ADDON_SUMMARY.md) & [predictive_addon_bench/addon_results.json](predictive_addon_bench/addon_results.json)
