@@ -3,6 +3,8 @@
 **Qwen 4 35B-A3B** (35B MoE Core / 3B Active + 20B Engram N-gram Table + 2B MTP Layer) mimarisi için tüketici donanımında (**RTX 3060 12 GB VRAM / 32 GB RAM / NVMe SSD**) yüksek verimlilikle çalışmak üzere tasarlanmış, **kendi gömülü hafif orkestratörüne sahip** çıkarım motorudur.
 
 > **Lisans & Ticari Kullanım:** Bu motor ve kaynak kodları **yalnızca kişisel, akademik ve ticari olmayan (non-commercial) kullanım** için ücretsizdir. **Ticari kullanım kapalıdır.** Ticari lisanslama ve kurumsal iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
+>
+> **Hugging Face Aynası:** [vural6634/Run-Qwen4-35B-on-12GB-VRAM-VuralAI](https://huggingface.co/vural6634/Run-Qwen4-35B-on-12GB-VRAM-VuralAI)
 
 ---
 
