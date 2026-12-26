@@ -1,0 +1,36 @@
+VuralAI Non-Commercial Software License (v1.0)
+
+Copyright (c) 2026 VuralAI (https://www.vuralai.com)
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, and distribute the Software strictly for PERSONAL, EDUCATIONAL,
+ACADEMIC, AND NON-COMMERCIAL RESEARCH PURPOSES, subject to the following
+conditions:
+
+1. NON-COMMERCIAL USE ONLY:
+   You may NOT use the Software, or any derivative work based on the Software,
+   for any commercial purpose, including but not limited to:
+   - Integrating into commercial products, SaaS platforms, or paid APIs,
+   - Offering paid inference, hosting, or consulting services using this engine,
+   - Internal enterprise/corporate production deployment without a separate
+     commercial license agreement.
+
+2. ATTRIBUTION:
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+3. COMMERCIAL LICENSING & CONTACT:
+   For commercial licensing inquiries, enterprise deployment, or custom
+   partnerships, please contact VuralAI at:
+   https://www.vuralai.com
+
+4. DISCLAIMER:
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.

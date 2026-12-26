@@ -1,0 +1,3 @@
+# Zero external dependencies required for core engine, planner, mmap Engram store, and HTTP server.
+# Optional for native CUDA/GGUF acceleration or Hugging Face hub downloads:
+# huggingface_hub>=0.24.0

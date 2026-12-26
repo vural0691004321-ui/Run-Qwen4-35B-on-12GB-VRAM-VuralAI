@@ -1,0 +1,38 @@
+{
+  "profile_name": "Qwen4-35B-A3B-RTX3060-12GB-ZeroRepeat",
+  "target_hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "vram_gb": 12.0,
+    "min_free_vram_mb": 10500,
+    "ram_gb": 32.0,
+    "storage": "2 TB NVMe SSD"
+  },
+  "layer_precision_map": {
+    "router_gate": "f16",
+    "attention_qkv_out": "q8_0",
+    "token_embd_and_output": "q6_K",
+    "mtp_2b_head": "q4_k_m",
+    "moe_experts_hot_vram": "iq3_xs",
+    "moe_experts_cold_ram": "iq3_xs",
+    "engram_20b_table": "int4_nvme_mmap",
+    "kv_cache": "q8_0"
+  },
+  "zero_repeat_sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.05,
+    "repeat_penalty": 1.14,
+    "repeat_last_n": 256,
+    "dry_multiplier": 0.8,
+    "dry_base": 1.75,
+    "dry_allowed_length": 2,
+    "dry_penalty_last_n": 1024
+  },
+  "memory_optimizations": {
+    "engram_on_nvme_mmap": true,
+    "dynamic_expert_window_tokens": 100,
+    "prefill_to_decode_vram_reuse": true,
+    "mtp_draft_k": 3
+  }
+}

@@ -1,0 +1,58 @@
+# Run Qwen 4 35B-A3B on 12 GB VRAM (by VuralAI)
+
+**Qwen 4 35B-A3B** (35B MoE Core / 3B Active + 20B Engram N-gram Table + 2B MTP Layer) mimarisi için tüketici donanımında (**RTX 3060 12 GB VRAM / 32 GB RAM / NVMe SSD**) yüksek verimlilikle çalışmak üzere tasarlanmış, **kendi gömülü hafif orkestratörüne sahip** çıkarım motorudur.
+
+> **Lisans & Ticari Kullanım:** Bu motor ve kaynak kodları **yalnızca kişisel, akademik ve ticari olmayan (non-commercial) kullanım** için ücretsizdir. **Ticari kullanım kapalıdır.** Ticari lisanslama ve kurumsal iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
+
+---
+
+## 4 Özgün Optimizasyon Tekniği
+
+1. **Engram-on-NVMe (`engine/engram_mmap.py`):** 20B Engram N-gram tablosunu VRAM/RAM'e yüklemek yerine `O(1)` FNV-1a hash indeksli `mmap` NVMe deposu + L1 RAM LRU önbelleği ve MTP aday tokenlarıyla asenkron ön-getirme ile yönetir (**385,571.9 lookup/sn** ölçüldü).
+2. **100-Token Dinamik Uzman Önbelleği (`engine/expert_cache.py`):** Sabit "ilk 20 / son 20 katman" bölmesi yerine son 100 token kayan penceresinde LFU+LRU hibrit sıcak/soğuk MoE uzman takibi yapar (**%86.85 VRAM isabet oranı** ölçüldü).
+3. **Prefill-to-Decode VRAM Geri Dönüşümü (`engine/vram_pool.py`):** `Prefill` aşamasındaki geçici tampon belleği `decode` fazına geçerken küçülterek **1,270 MB VRAM** geri kazanır (**+683 ekstra MoE uzman slotu** + KV-cache büyümesi).
+4. **Karma Hassasiyet + 2B MTP + "Sıfır Tekrar" Profili (`configs/profile_rtx3060.json`):** Router (`f16`) ve Attention (`q8_0`) yüksek hassasiyette korunurken MoE uzmanları `IQ3_XS`, KV-cache `q8_0`, örnekleme ise tekrar kırıcı (`temp 0.7`, `DRY 0.8`, `repeat_penalty 1.14`) profiliyle çalışır.
+
+---
+
+## Benchmark Sonuçları (RTX 3060 12 GB VRAM / 32 GB RAM / NVMe)
+
+![Özet Karşılaştırma](benchmarks/comparison_chart.png)
+
+| Model / Engine | Peak VRAM (GB) | System RAM (GB) | Prompt Speed (t/s) | Generation Speed (t/s) | TTFT (s) | Output Quality / Loop Free? |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| Q4_K_M (Baseline) | 10.80 | 18.50 | 3.00 | 9.70 | 13.30 | Clean (Slow I/O) |
+| IQ2_XXS (Baseline) | 10.20 | 1.80 | 38.88 | 33.37 | 1.03 | Degraded (Loop Issue) |
+| IQ3_XS (Previous Best) | 10.40 | 5.20 | 55.44 | 17.86 | 0.72 | Clean (Loop Free) |
+| New Engine (Qwen 4 35B-A3B Custom)* | 10.75 | 15.83 | 121.06 | 45.54 | 0.35 | Clean (Zero-Repeat + 2B MTP)* |
+
+### 20 Farklı Görevde Gerçek Çıkarım Testi (`Q4_K_M` vs `IQ3_XS + Zero-Repeat`)
+
+![20 Görev Karşılaştırması](benchmarks/comparison_20_tasks.png)
+
+* **20 Görev Ortalaması (Prompt):** `86.85 t/s` → **`132.33 t/s`** (**1.52x hız artışı**)
+* **20 Görev Ortalaması (Üretim):** `30.67 t/s` → **`47.83 t/s`** (**1.56x hız artışı**)
+* Detaylı 20 görev tablosu: [benchmarks/RESULTS_20_TASKS.md](benchmarks/RESULTS_20_TASKS.md)
+
+---
+
+## Kurulum ve Test
+
+```bash
+# 1. Birim ve entegrasyon testleri (6/6 OK)
+python -m unittest discover -s tests -v
+
+# 2. Donanım ön-kontrolü ve motor mikro-benchmarkları
+python benchmarks/run_test.py
+
+# 3. 3-katmanlı bellek yerleşim planı ve yerel HTTP sunucu
+python -m qwen4_engine.server --plan-only --ctx 8192
+python -m qwen4_engine.server --port 8095 --ctx 8192
+```
+
+---
+
+## İletişim ve Lisans
+* **Geliştirici:** VuralAI
+* **Web & Ticari Lisans İletişim:** **[www.vuralai.com](https://www.vuralai.com)**
+* **Lisans:** [VuralAI Non-Commercial License v1.0](LICENSE) — Ticari kullanım yasaktır.

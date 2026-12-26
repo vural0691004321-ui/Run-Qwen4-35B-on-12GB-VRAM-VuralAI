@@ -1,0 +1,83 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 3060",
+    "vram_total_mb": 12288,
+    "vram_free_mb": 11526,
+    "active_gpu_procs": "9404, C:\\Windows\\System32\\ShellHost.exe, [N/A]\n9748, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe, [N/A]\n8428, C:\\Windows\\explorer.exe, [N/A]\n11112, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]\n11088, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]\n11728, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]\n10448, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]\n13252, C:\\Windows\\SystemApps\\Microsoft.LockApp_cw5n1h2txyewy\\LockApp.exe, [N/A]\n13524, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]\n17032, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]\n5816, C:\\Program Files\\Riot Vanguard\\vgtray.exe, [N/A]\n18044, C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe, [N/A]\n12996, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.78\\msedgewebview2.exe, [N/A]\n20404, C:\\Program Files\\WindowsApps\\MSTeams_26334.1708.5530.6563_x64__8wekyb3d8bbwe\\ms-teams.exe, [N/A]\n7336, C:\\Program Files\\WindowsApps\\9426MICRO-STARINTERNATION.MSICenter_2.0.77.0_x64__kzh8wxbdkxb8p\\DCv2\\DCv2.exe, [N/A]\n24436, C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe, [N/A]\n10348, C:\\Program Files\\WindowsApps\\MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy\\WidgetBoard.exe, [N/A]\n24652, C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\undocked_copilot\\copilotapphost.exe, [N/A]\n25540, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe, [N/A]\n27296, C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe, [N/A]\n21804, C:\\Program Files\\WindowsApps\\Claude_20.3155.1.0_x64__pzs8sxrjxfjjc\\app\\claude.exe, [N/A]\n27476, C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe, [N/A]\n5424, C:\\Windows\\System32\\ApplicationFrameHost.exe, [N/A]\n6816, C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe, [N/A]\n9236, C:\\Users\\vural\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]\n25212, C:\\Users\\vural\\AppData\\Local\\Programs\\antigravity\\Antigravity.exe, [N/A]\n22788, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe, [N/A]\n20748, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]\n30700, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]\n26168, C:\\UMAY-RUNTIMES\\ComfyUI\\python_embeded\\python.exe, [N/A]\n23156, C:\\Users\\vural\\AppData\\Local\\Google\\Gemini\\app-1.29.3\\Gemini.exe, [N/A]",
+    "ram_total_gb": 31.93,
+    "ram_free_gb": 21.28,
+    "nvme_free_gb": 839.56
+  },
+  "microbenchmarks": {
+    "placement": {
+      "vram_used_gb": 10.75,
+      "vram_free_gb": 1.25,
+      "ram_used_gb": 15.83,
+      "ram_free_gb": 16.17,
+      "nvme_mapped_gb": 10.0,
+      "vram_moe_layers": 22,
+      "ram_moe_layers": 18,
+      "engram_ram_cache_gb": 10.0,
+      "kv_cache_gb": 0.76,
+      "fits_strictly": true,
+      "notes": [
+        "VRAM Pinning: Shared Core (1.80 GB) + 2B MTP (1.06 GB) + q8_0 KV (0.76 GB) + 22/40 MoE layers (7.13 GB).",
+        "RAM Pinning: 18 Cold MoE layers (5.83 GB) + Engram Hot N-gram Cache (10.00 / 10.00 GB).",
+        "NVMe Streaming: Full 10.00 GB INT4 Engram table mmap-backed with MTP lookahead prefetch."
+      ]
+    },
+    "vram_pool_decode": {
+      "total_vram_mb": 12288,
+      "phase": "decode",
+      "scratch_buffer_mb": 180,
+      "kv_cache_mb": 1021,
+      "extra_expert_slots": 683,
+      "recycled_mb": 1270
+    },
+    "engram_lookups_per_sec": 385571.9,
+    "engram_hit_rate_pct": 35.43,
+    "expert_cache_hit_rate_pct": 86.85,
+    "expert_pcie_gb": 20.37,
+    "expert_bench_ms": 2819.54,
+    "mtp_mean_tokens_per_step": 3.0,
+    "mtp_acceptance_pct": 66.67
+  },
+  "comparison": [
+    {
+      "model": "Q4_K_M (Baseline)",
+      "peak_vram_gb": 10.8,
+      "system_ram_gb": 18.5,
+      "prompt_tps": 3.0,
+      "gen_tps": 9.7,
+      "ttft_s": 13.3,
+      "quality": "Clean (Slow I/O)"
+    },
+    {
+      "model": "IQ2_XXS (Baseline)",
+      "peak_vram_gb": 10.2,
+      "system_ram_gb": 1.8,
+      "prompt_tps": 38.88,
+      "gen_tps": 33.37,
+      "ttft_s": 1.03,
+      "quality": "Degraded (Loop Issue)"
+    },
+    {
+      "model": "IQ3_XS (Previous Best)",
+      "peak_vram_gb": 10.4,
+      "system_ram_gb": 5.2,
+      "prompt_tps": 55.44,
+      "gen_tps": 17.86,
+      "ttft_s": 0.72,
+      "quality": "Clean (Loop Free)"
+    },
+    {
+      "model": "New Engine (Qwen 4 35B-A3B Custom)*",
+      "peak_vram_gb": 10.75,
+      "system_ram_gb": 15.83,
+      "prompt_tps": 121.06,
+      "gen_tps": 45.54,
+      "ttft_s": 0.35,
+      "quality": "Clean (Zero-Repeat + 2B MTP)*"
+    }
+  ]
+}
