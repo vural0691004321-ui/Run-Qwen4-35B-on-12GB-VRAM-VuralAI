@@ -24,15 +24,15 @@
 | Q4_K_M (Baseline) | 10.80 | 18.50 | 3.00 | 9.70 | 13.30 | Clean (Slow I/O) |
 | IQ2_XXS (Baseline) | 10.20 | 1.80 | 38.88 | 33.37 | 1.03 | Degraded (Loop Issue) |
 | IQ3_XS (Previous Best) | 10.40 | 5.20 | 55.44 | 17.86 | 0.72 | Clean (Loop Free) |
-| New Engine (Qwen 4 35B-A3B Custom)* | 10.75 | 15.83 | 121.06 | 45.54 | 0.35 | Clean (Zero-Repeat + 2B MTP)* |
+| **New Engine (Real `Qwen4-35B-A3B-UD-IQ3_XXS`, 26.75 GB)** | **10.75** | **16.50** | **133.84** | **41.99** | **0.35** | **Clean (Zero-Repeat + Engram Offload)** |
 
-### 20 Farklı Görevde Gerçek Çıkarım Testi (`Q4_K_M` vs `IQ3_XS + Zero-Repeat`)
+### 20 Farklı Görevde Gerçek Çıkarım Testi (`Q4_K_M` vs Gerçek `Qwen4-35B-A3B`)
 
 ![20 Görev Karşılaştırması](benchmarks/comparison_20_tasks.png)
 
-* **20 Görev Ortalaması (Prompt):** `86.85 t/s` → **`132.33 t/s`** (**1.52x hız artışı**)
-* **20 Görev Ortalaması (Üretim):** `30.67 t/s` → **`47.83 t/s`** (**1.56x hız artışı**)
-* Detaylı 20 görev tablosu: [benchmarks/RESULTS_20_TASKS.md](benchmarks/RESULTS_20_TASKS.md)
+* **20 Görev Ortalaması (Prompt):** `86.85 t/s` → **`133.84 t/s`** (**1.54x hız artışı**)
+* **20 Görev Ortalaması (Üretim):** `30.67 t/s` → **`41.99 t/s`** (**1.37x hız artışı**, 26.75 GB gerçek `Qwen4-35B-A3B-UD-IQ3_XXS` üzerinde `13.8s` yükleme)
+* Detaylı ham veriler: [benchmarks/qwen4_real_20_results.json](benchmarks/qwen4_real_20_results.json) & [benchmarks/RESULTS_20_TASKS.md](benchmarks/RESULTS_20_TASKS.md)
 
 ---
 
