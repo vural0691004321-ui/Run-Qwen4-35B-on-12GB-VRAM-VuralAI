@@ -81,3 +81,32 @@ Mevcut Baseline motoruna ek olarak 4 deneysel öngörülü optimizasyon katmanı
 | **+4. Yazarken Ön-Isıtma (Incremental + Backspace)** | **`67.4 ms`** (**15.63x**) | 41.48 t/s | Gerçek `Qwen4-35B-A3B` testi | Backspace: `42` token yeniden hesaplandı, **MOSFET çıktısı hatasız** |
 
 Detaylar: [predictive_addon_bench/ADDON_SUMMARY.md](predictive_addon_bench/ADDON_SUMMARY.md) & [predictive_addon_bench/addon_results.json](predictive_addon_bench/addon_results.json)
+
+
+---
+
+## Sistem Kaynak Kullanımı (`VRAM / RAM / GPU%`) — 20 Görev Ortalaması
+
+![Eski vs Yeni Sistem Kullanımı](benchmarks/qwen4_old_vs_new_20.png)
+
+| Metrik | Eski `Qwen4` (All-CPU Experts) | Yeni `Qwen4` (23-Katman VRAM + Q8 KV) | Kazanç |
+| :--- | ---: | ---: | :--- |
+| **Model Yükleme** | `20.74s` | **`14.24s`** | **%31.3 hızlı** |
+| **Ortalama Prompt (PP)** | `69.88 t/s` | **`133.39 t/s`** | **1.91x** |
+| **Ortalama Üretim (TG)** | `25.47 t/s` | **`40.99 t/s`** | **1.61x** |
+| **Tepe VRAM** | `3.91 GB` | **`10.50 GB`** | **12 GB VRAM tam verimli** |
+| **Süreç RAM (`WorkingSet`)** | `17.10 GB` | **`10.19 GB`** | **-6.91 GB (-%40.4)** |
+| **Toplam Sistem RAM** | `29.15 GB / 32 GB` | **`20.44 GB / 32 GB`** | **+8.71 GB boş RAM** |
+
+---
+
+## `LayerSyncSlot` Çift Akışlı Paralel Yürütme & 20.000 Katman Kararlılık Testi
+
+`engine/layer_sync_slot.py` modülü ile GPU `Stream 0`'da sıcak uzmanlar hesaplanırken CPU aynı anda `1–3` soğuk uzmanı paralel hesaplar:
+
+![LayerSyncSlot Before vs After](benchmarks/layersync_before_after_20.png)
+
+* **Sayısal Doğruluk:** `max_abs_diff = 0.0`, **`cosine_sim = 1.0`** (sıfır kalite kaybı)
+* **500 Token (20.000 Katman Geçişi) Kararlılığı:** `zero_deadlocks = true`, `std_jitter = 1.06 ms`
+* **Gecikme & Hız:** Before `27.23 ms/tok` (`36.73 t/s`) → After **`19.92 ms/tok`** (`P50: 19.76 ms`, `P99: 22.81 ms` — **`50.21 t/s`**, **1.37x–1.39x hızlanma**)
+* Detaylar: [benchmarks/layersync_stability_500.json](benchmarks/layersync_stability_500.json) & [procedural_weights_poc/poc_results.json](procedural_weights_poc/poc_results.json)

@@ -1,0 +1,386 @@
+{
+  "old": {
+    "name": "Eski Qwen4 (All-CPU Experts + FP16 KV)",
+    "load_time_s": 20.74,
+    "avg_pp": 69.88,
+    "avg_tg": 25.47,
+    "peak_vram_gb": 3.91,
+    "peak_proc_ram_gb": 17.1,
+    "peak_sys_ram_gb": 29.15,
+    "avg_gpu_util_pct": 21.9,
+    "tasks": [
+      {
+        "task": "01. Python FastAPI",
+        "pp": 15.3,
+        "tg": 12.77,
+        "tokens": 140,
+        "vram_gb": 3.62,
+        "proc_ram_gb": 14.44,
+        "gpu_util": 1
+      },
+      {
+        "task": "02. PostgreSQL Window",
+        "pp": 40.79,
+        "tg": 15.47,
+        "tokens": 140,
+        "vram_gb": 3.68,
+        "proc_ram_gb": 14.57,
+        "gpu_util": 26
+      },
+      {
+        "task": "03. TypeScript Generic",
+        "pp": 36.78,
+        "tg": 15.49,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 14.72,
+        "gpu_util": 22
+      },
+      {
+        "task": "04. Rust Result",
+        "pp": 47.15,
+        "tg": 18.17,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 14.86,
+        "gpu_util": 20
+      },
+      {
+        "task": "05. C++ Move",
+        "pp": 33.83,
+        "tg": 17.13,
+        "tokens": 140,
+        "vram_gb": 3.62,
+        "proc_ram_gb": 15.0,
+        "gpu_util": 18
+      },
+      {
+        "task": "06. PowerShell Log",
+        "pp": 43.39,
+        "tg": 25.98,
+        "tokens": 140,
+        "vram_gb": 3.62,
+        "proc_ram_gb": 15.13,
+        "gpu_util": 30
+      },
+      {
+        "task": "07. Python Bug Fix",
+        "pp": 66.17,
+        "tg": 25.22,
+        "tokens": 140,
+        "vram_gb": 3.68,
+        "proc_ram_gb": 15.27,
+        "gpu_util": 35
+      },
+      {
+        "task": "08. Code Refactor",
+        "pp": 60.33,
+        "tg": 26.49,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 15.41,
+        "gpu_util": 33
+      },
+      {
+        "task": "09. Algorithm",
+        "pp": 72.8,
+        "tg": 28.01,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 15.54,
+        "gpu_util": 25
+      },
+      {
+        "task": "10. Regex",
+        "pp": 64.46,
+        "tg": 26.94,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 15.67,
+        "gpu_util": 35
+      },
+      {
+        "task": "11. Pytest Unit Test",
+        "pp": 68.7,
+        "tg": 28.6,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 15.81,
+        "gpu_util": 32
+      },
+      {
+        "task": "12. JSON Extraction",
+        "pp": 69.14,
+        "tg": 27.18,
+        "tokens": 121,
+        "vram_gb": 3.62,
+        "proc_ram_gb": 15.98,
+        "gpu_util": 32
+      },
+      {
+        "task": "13. System Design",
+        "pp": 71.68,
+        "tg": 27.72,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 16.12,
+        "gpu_util": 30
+      },
+      {
+        "task": "14. Security Review",
+        "pp": 108.67,
+        "tg": 31.44,
+        "tokens": 140,
+        "vram_gb": 3.61,
+        "proc_ram_gb": 16.25,
+        "gpu_util": 30
+      },
+      {
+        "task": "15. Logic Puzzle",
+        "pp": 134.79,
+        "tg": 30.21,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 16.41,
+        "gpu_util": 32
+      },
+      {
+        "task": "16. Probability",
+        "pp": 71.33,
+        "tg": 28.44,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 16.54,
+        "gpu_util": 19
+      },
+      {
+        "task": "17. Turkish Summary",
+        "pp": 186.61,
+        "tg": 29.59,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 16.68,
+        "gpu_util": 36
+      },
+      {
+        "task": "18. Tech Translation",
+        "pp": 67.05,
+        "tg": 30.84,
+        "tokens": 140,
+        "vram_gb": 3.64,
+        "proc_ram_gb": 16.82,
+        "gpu_util": 35
+      },
+      {
+        "task": "19. Edge Cases",
+        "pp": 70.38,
+        "tg": 31.83,
+        "tokens": 140,
+        "vram_gb": 3.67,
+        "proc_ram_gb": 16.97,
+        "gpu_util": 36
+      },
+      {
+        "task": "20. Docker Multi-Stage",
+        "pp": 68.16,
+        "tg": 31.91,
+        "tokens": 120,
+        "vram_gb": 3.66,
+        "proc_ram_gb": 17.1,
+        "gpu_util": 34
+      }
+    ]
+  },
+  "new": {
+    "name": "Yeni Qwen4 (23-Layer VRAM + Q8 KV + Zero-Repeat)",
+    "load_time_s": 14.24,
+    "avg_pp": 133.39,
+    "avg_tg": 40.99,
+    "peak_vram_gb": 10.5,
+    "peak_proc_ram_gb": 10.19,
+    "peak_sys_ram_gb": 20.44,
+    "avg_gpu_util_pct": 42.5,
+    "tasks": [
+      {
+        "task": "01. Python FastAPI",
+        "pp": 25.78,
+        "tg": 36.73,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 7.56,
+        "gpu_util": 51
+      },
+      {
+        "task": "02. PostgreSQL Window",
+        "pp": 106.56,
+        "tg": 40.3,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 7.7,
+        "gpu_util": 53
+      },
+      {
+        "task": "03. TypeScript Generic",
+        "pp": 89.9,
+        "tg": 42.04,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 7.84,
+        "gpu_util": 56
+      },
+      {
+        "task": "04. Rust Result",
+        "pp": 102.59,
+        "tg": 41.81,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 7.99,
+        "gpu_util": 53
+      },
+      {
+        "task": "05. C++ Move",
+        "pp": 137.66,
+        "tg": 42.01,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 8.13,
+        "gpu_util": 54
+      },
+      {
+        "task": "06. PowerShell Log",
+        "pp": 131.29,
+        "tg": 41.96,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 8.26,
+        "gpu_util": 52
+      },
+      {
+        "task": "07. Python Bug Fix",
+        "pp": 123.03,
+        "tg": 41.76,
+        "tokens": 140,
+        "vram_gb": 10.48,
+        "proc_ram_gb": 8.4,
+        "gpu_util": 53
+      },
+      {
+        "task": "08. Code Refactor",
+        "pp": 130.37,
+        "tg": 41.08,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 8.53,
+        "gpu_util": 48
+      },
+      {
+        "task": "09. Algorithm",
+        "pp": 107.97,
+        "tg": 36.83,
+        "tokens": 140,
+        "vram_gb": 10.46,
+        "proc_ram_gb": 8.67,
+        "gpu_util": 51
+      },
+      {
+        "task": "10. Regex",
+        "pp": 141.63,
+        "tg": 41.49,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 8.8,
+        "gpu_util": 55
+      },
+      {
+        "task": "11. Pytest Unit Test",
+        "pp": 136.1,
+        "tg": 42.36,
+        "tokens": 140,
+        "vram_gb": 10.47,
+        "proc_ram_gb": 8.93,
+        "gpu_util": 54
+      },
+      {
+        "task": "12. JSON Extraction",
+        "pp": 109.5,
+        "tg": 42.03,
+        "tokens": 140,
+        "vram_gb": 10.46,
+        "proc_ram_gb": 9.09,
+        "gpu_util": 53
+      },
+      {
+        "task": "13. System Design",
+        "pp": 136.08,
+        "tg": 41.33,
+        "tokens": 140,
+        "vram_gb": 10.46,
+        "proc_ram_gb": 9.22,
+        "gpu_util": 53
+      },
+      {
+        "task": "14. Security Review",
+        "pp": 182.43,
+        "tg": 40.94,
+        "tokens": 140,
+        "vram_gb": 10.46,
+        "proc_ram_gb": 9.36,
+        "gpu_util": 53
+      },
+      {
+        "task": "15. Logic Puzzle",
+        "pp": 199.33,
+        "tg": 40.17,
+        "tokens": 140,
+        "vram_gb": 10.49,
+        "proc_ram_gb": 9.51,
+        "gpu_util": 53
+      },
+      {
+        "task": "16. Probability",
+        "pp": 131.78,
+        "tg": 42.04,
+        "tokens": 140,
+        "vram_gb": 10.49,
+        "proc_ram_gb": 9.65,
+        "gpu_util": 54
+      },
+      {
+        "task": "17. Turkish Summary",
+        "pp": 298.29,
+        "tg": 41.24,
+        "tokens": 140,
+        "vram_gb": 10.49,
+        "proc_ram_gb": 9.79,
+        "gpu_util": 53
+      },
+      {
+        "task": "18. Tech Translation",
+        "pp": 117.68,
+        "tg": 39.93,
+        "tokens": 140,
+        "vram_gb": 10.49,
+        "proc_ram_gb": 9.92,
+        "gpu_util": 50
+      },
+      {
+        "task": "19. Edge Cases",
+        "pp": 135.67,
+        "tg": 41.74,
+        "tokens": 140,
+        "vram_gb": 10.5,
+        "proc_ram_gb": 10.06,
+        "gpu_util": 57
+      },
+      {
+        "task": "20. Docker Multi-Stage",
+        "pp": 124.09,
+        "tg": 41.99,
+        "tokens": 140,
+        "vram_gb": 10.5,
+        "proc_ram_gb": 10.19,
+        "gpu_util": 53
+      }
+    ]
+  }
+}

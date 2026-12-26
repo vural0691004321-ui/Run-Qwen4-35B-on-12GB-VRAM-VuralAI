@@ -1,0 +1,24 @@
+{
+  "numerical_check": {
+    "max_abs_diff": 0.0,
+    "cosine_sim": 1.0
+  },
+  "before_100_tokens": {
+    "wall_s": 2.723,
+    "mean_ms": 27.23,
+    "p50_ms": 26.98,
+    "p95_ms": 29.08,
+    "std_jitter_ms": 0.95,
+    "moe_tps": 36.73
+  },
+  "after_500_tokens_20000_layers": {
+    "wall_s": 9.959,
+    "mean_ms": 19.92,
+    "p50_ms": 19.76,
+    "p95_ms": 21.87,
+    "p99_ms": 22.81,
+    "std_jitter_ms": 1.06,
+    "moe_tps": 50.21,
+    "zero_deadlocks": true
+  }
+}

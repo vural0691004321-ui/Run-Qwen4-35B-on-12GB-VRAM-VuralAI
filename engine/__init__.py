@@ -2,6 +2,7 @@
 
 from .engram_mmap import EngramStore
 from .expert_cache import DynamicExpertCache, ExpertCacheStats
+from .layer_sync_slot import LayerSyncSlot
 from .memory_planner import HardwareSpec, PlacementPlan, Qwen4ArchSpec, build_placement_plan
 from .mtp_speculator import MTPSpeculator, MTPStats
 from .qwen4_engine import Qwen4TurboEngine
@@ -12,6 +13,7 @@ __all__ = [
     "EngramStore",
     "ExpertCacheStats",
     "HardwareSpec",
+    "LayerSyncSlot",
     "MTPSpeculator",
     "MTPStats",
     "PlacementPlan",

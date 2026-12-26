@@ -1,0 +1,47 @@
+{
+  "dct_5pct": {
+    "mse": 0.00023339,
+    "weight_cosine_sim": 0.5321,
+    "output_y_cosine_sim": 0.5459,
+    "synth_ms": 7.579
+  },
+  "dct_10pct": {
+    "mse": 0.00018142,
+    "weight_cosine_sim": 0.6654,
+    "output_y_cosine_sim": 0.6601,
+    "synth_ms": 9.396
+  },
+  "svd_rank20": {
+    "param_budget_pct": 4.88,
+    "mse": 0.0007247,
+    "weight_cosine_sim": 0.3327,
+    "output_y_cosine_sim": 0.3287,
+    "synth_plus_matmul_ms": 7.872
+  },
+  "svd_rank40": {
+    "param_budget_pct": 9.77,
+    "mse": 0.00065523,
+    "weight_cosine_sim": 0.4426,
+    "output_y_cosine_sim": 0.445,
+    "synth_plus_matmul_ms": 18.795
+  },
+  "hyper_basis_k16": {
+    "size_budget_pct": 6.25,
+    "mse": 0.00078907,
+    "weight_cosine_sim": 0.1209,
+    "output_y_cosine_sim": 0.1213,
+    "synth_8_experts_ms": 6.216
+  },
+  "hyper_basis_k32": {
+    "size_budget_pct": 12.5,
+    "mse": 0.00064802,
+    "weight_cosine_sim": 0.3001,
+    "output_y_cosine_sim": 0.2916,
+    "synth_8_experts_ms": 9.46
+  },
+  "baseline_copy_8_experts": {
+    "bytes_8_experts": 3211264,
+    "ram_memcpy_ms": 0.4453,
+    "pcie4_25gbps_theoretical_ms": 0.1196
+  }
+}
