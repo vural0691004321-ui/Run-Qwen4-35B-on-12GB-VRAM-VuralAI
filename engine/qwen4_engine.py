@@ -54,7 +54,8 @@ class Qwen4TurboEngine:
         in_ram = r".*engram.*=CPU"
         if cold:
             in_ram += rf",blk\.({'|'.join(map(str, cold))})\.ffn_.*_exps\.=CPU"
-            cmd += ["--moe-cache-mib", "1500"]  # hot experts of those layers stay in VRAM: 42 -> 60 t/s
+            moe_cache_mib = 1100 if self.ctx_len >= 8192 else 1400
+            cmd += ["--moe-cache-mib", str(moe_cache_mib)]  # hot experts stay in VRAM without WDDM spill
         return cmd + ["-ot", in_ram]
 
     def generate_simulated(self, prompt: str, max_tokens: int = 32) -> dict:

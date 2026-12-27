@@ -1,0 +1,128 @@
+{
+  "model": "unsloth/Qwen4-35B-A3B-GGUF (UD-IQ3_XXS, 26.75 GB) + MoE Hot Cache 1500 MiB",
+  "load_time_s": 32.98,
+  "avg_prompt_tps": 167.74,
+  "avg_gen_tps": 61.31,
+  "tasks": [
+    {
+      "task": "01. Python FastAPI",
+      "pp": 21.11,
+      "tg": 58.53,
+      "tokens": 75
+    },
+    {
+      "task": "02. PostgreSQL Window",
+      "pp": 146.48,
+      "tg": 61.87,
+      "tokens": 160
+    },
+    {
+      "task": "03. TypeScript Generic",
+      "pp": 122.58,
+      "tg": 61.48,
+      "tokens": 131
+    },
+    {
+      "task": "04. Rust Result",
+      "pp": 106.37,
+      "tg": 60.39,
+      "tokens": 160
+    },
+    {
+      "task": "05. C++ Move",
+      "pp": 190.32,
+      "tg": 62.36,
+      "tokens": 160
+    },
+    {
+      "task": "06. PowerShell Log",
+      "pp": 185.94,
+      "tg": 61.41,
+      "tokens": 131
+    },
+    {
+      "task": "07. Python Bug Fix",
+      "pp": 149.31,
+      "tg": 61.48,
+      "tokens": 160
+    },
+    {
+      "task": "08. Code Refactor",
+      "pp": 162.22,
+      "tg": 61.72,
+      "tokens": 160
+    },
+    {
+      "task": "09. Algorithm",
+      "pp": 184.29,
+      "tg": 60.9,
+      "tokens": 160
+    },
+    {
+      "task": "10. Regex",
+      "pp": 193.05,
+      "tg": 61.62,
+      "tokens": 160
+    },
+    {
+      "task": "11. Pytest Unit Test",
+      "pp": 183.65,
+      "tg": 58.42,
+      "tokens": 73
+    },
+    {
+      "task": "12. JSON Extraction",
+      "pp": 174.51,
+      "tg": 61.21,
+      "tokens": 160
+    },
+    {
+      "task": "13. System Design",
+      "pp": 190.82,
+      "tg": 61.99,
+      "tokens": 160
+    },
+    {
+      "task": "14. Security Review",
+      "pp": 188.2,
+      "tg": 61.79,
+      "tokens": 160
+    },
+    {
+      "task": "15. Logic Puzzle",
+      "pp": 196.35,
+      "tg": 61.76,
+      "tokens": 160
+    },
+    {
+      "task": "16. Probability",
+      "pp": 180.21,
+      "tg": 60.78,
+      "tokens": 160
+    },
+    {
+      "task": "17. Turkish Summary",
+      "pp": 274.49,
+      "tg": 62.29,
+      "tokens": 160
+    },
+    {
+      "task": "18. Tech Translation",
+      "pp": 144.81,
+      "tg": 63.72,
+      "tokens": 160
+    },
+    {
+      "task": "19. Edge Cases",
+      "pp": 182.15,
+      "tg": 61.27,
+      "tokens": 44
+    },
+    {
+      "task": "20. Docker Multi-Stage",
+      "pp": 178.02,
+      "tg": 61.2,
+      "tokens": 160
+    }
+  ]
+}

@@ -90,7 +90,7 @@ class TestQwen4Engine(unittest.TestCase):
         for engine in (Qwen4TurboEngine, qwen4_engine.Qwen4TurboEngine):
             args = engine(gguf_path="m.gguf", llama_bin="llama-server.exe").build_server_args(port=8123)
             value = lambda flag: args[args.index(flag) + 1]
-            self.assertEqual((value("--port"), value("--moe-cache-mib")), ("8123", "1500"))
+            self.assertEqual((value("--port"), value("--moe-cache-mib")), ("8123", "1100"))
             # any penalty also punishes text that must be copied: invoice numbers, variable names, a chorus (33/60 against 56/60 jobs right)
             self.assertEqual((float(value("--repeat-penalty")), float(value("--dry-multiplier"))), (1.0, 0.0))
             self.assertFalse({"-no-cnv", "-p", "-n"} & set(args))  # a one-shot command: llama-server refuses it
