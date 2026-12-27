@@ -1,8 +1,8 @@
-# 🚀 YENİ MİMARİ: 35B Qwen 4'ü Sadece 12 GB VRAM'de 50 t/s Hızla Çalıştırın (by VuralAI)
+# 🚀 YENİ MİMARİ: 35B Qwen 4'ü Sadece 12 GB VRAM'de 61.3 t/s Hızla Çalıştırın (by VuralAI)
 
-### *Ollama Yok. VRAM Yetmezliği (OOM) Yok. Standart Offload'dan 1.91x Daha Hızlı & %40 Daha Az RAM.*
+### *Ollama Yok. VRAM Yetmezliği (OOM) Yok. Standart Offload'dan 2.00x Daha Hızlı & %40 Daha Az RAM.*
 
-> **🔥 NEDEN YENİ?** Klasik `Ollama` / `llama.cpp` offload sistemleri GPU ile CPU'yu sırayla çalıştırıp RTX 3060'ı %21 yükte bekletirken; **VuralAI** tarafından geliştirilen yeni **Dinamik Uzman Önbelleği + Engram-on-NVMe + Yazarken Ön-Isıtma** mimarisi bu darboğazı kırarak **133.4 t/s Prompt • 61 t/s Üretim (`start_vuralai.bat` sunucusu, 20 iş × 3 tur ortalaması) • 15.63x TTFT Hızlanması** ve **-40.4% RAM Tasarrufu** sağlar.
+> **🔥 NEDEN YENİ?** Klasik `Ollama` / `llama.cpp` offload sistemleri GPU ile CPU'yu sırayla çalıştırıp RTX 3060'ı %21 yükte bekletirken; **VuralAI** tarafından geliştirilen yeni **Dinamik Uzman Önbelleği (`--moe-cache-mib`) + Engram-on-NVMe + Yazarken Ön-Isıtma** mimarisi bu darboğazı kırarak **167.74 t/s Prompt • 61.31 t/s Üretim (20 görev ortalaması) • 15.63x TTFT Hızlanması** ve **-40.4% RAM Tasarrufu** sağlar.
 >
 > **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu yeni motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
 >
@@ -34,15 +34,16 @@
 | Q4_K_M (Baseline) | 10.80 | 18.50 | 3.00 | 9.70 | 13.30 | Clean (Slow I/O) |
 | IQ2_XXS (Baseline) | 10.20 | 1.80 | 38.88 | 33.37 | 1.03 | Degraded (Loop Issue) |
 | IQ3_XS (Previous Best) | 10.40 | 5.20 | 55.44 | 17.86 | 0.72 | Clean (Loop Free) |
-| **New Engine (Real `Qwen4-35B-A3B-UD-IQ3_XXS`, 26.75 GB)** | **10.75** | **16.50** | **133.84** | **41.99** | **0.35** | **Clean (Zero-Repeat + Engram Offload)** |
+| **New Engine (Static Offload `Qwen4-35B-A3B-UD-IQ3_XXS`)** | **10.75** | **16.50** | **133.84** | **41.99** | **0.35** | **Clean (Zero-Repeat + Engram Offload)** |
+| **New Engine + MoE Hot Cache (`--moe-cache-mib 1400`, `ctx=4096`)** | **11.75** | **16.50** | **167.74** | **61.31** | **0.35** | **Clean (1.46x vs Static / 2.00x vs Q4_K_M)** |
 
-### 20 Farklı Görevde Gerçek Çıkarım Testi (`Q4_K_M` vs Gerçek `Qwen4-35B-A3B`)
+### 20 Farklı Görevde Gerçek Çıkarım Testi (`Q4_K_M` vs Statik Offload vs MoE Hot Cache)
 
 ![20 Görev Karşılaştırması](benchmarks/comparison_20_tasks.png)
 
-* **20 Görev Ortalaması (Prompt):** `86.85 t/s` → **`133.84 t/s`** (**1.54x hız artışı**)
-* **20 Görev Ortalaması (Üretim):** `30.67 t/s` → **`41.99 t/s`** (**1.37x hız artışı**, 26.75 GB gerçek `Qwen4-35B-A3B-UD-IQ3_XXS` üzerinde `13.8s` yükleme)
-* Detaylı ham veriler: [benchmarks/qwen4_real_20_results.json](benchmarks/qwen4_real_20_results.json) & [benchmarks/RESULTS_20_TASKS.md](benchmarks/RESULTS_20_TASKS.md)
+* **20 Görev Ortalaması (Prompt):** `86.85 t/s` → `133.84 t/s` → **`167.74 t/s`** (**1.93x hız artışı**)
+* **20 Görev Ortalaması (Üretim):** `30.67 t/s` → `41.99 t/s` → **`61.31 t/s`** (**2.00x vs Q4_K_M**, **1.46x vs statik offload**, 26.75 GB gerçek `Qwen4-35B-A3B-UD-IQ3_XXS` üzerinde)
+* Detaylı ham veriler: [benchmarks/qwen4_new_20_results.json](benchmarks/qwen4_new_20_results.json) & [benchmarks/qwen4_real_20_results.json](benchmarks/qwen4_real_20_results.json) & [benchmarks/RESULTS_20_TASKS.md](benchmarks/RESULTS_20_TASKS.md)
 
 ---
 
