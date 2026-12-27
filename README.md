@@ -2,7 +2,7 @@
 
 ### *Ollama Yok. VRAM Yetmezliği (OOM) Yok. Standart Offload'dan 1.91x Daha Hızlı & %40 Daha Az RAM.*
 
-> **🔥 NEDEN YENİ?** Klasik `Ollama` / `llama.cpp` offload sistemleri GPU ile CPU'yu sırayla çalıştırıp RTX 3060'ı %21 yükte bekletirken; **VuralAI** tarafından geliştirilen yeni **`LayerSyncSlot` Çift Akışlı Motor + Engram-on-NVMe + Yazarken Ön-Isıtma** mimarisi bu darboğazı kırarak **133.4 t/s Prompt • 41.0–50.2 t/s Üretim • 15.63x TTFT Hızlanması** ve **-40.4% RAM Tasarrufu** sağlar.
+> **🔥 NEDEN YENİ?** Klasik `Ollama` / `llama.cpp` offload sistemleri GPU ile CPU'yu sırayla çalıştırıp RTX 3060'ı %21 yükte bekletirken; **VuralAI** tarafından geliştirilen yeni **Dinamik Uzman Önbelleği + Engram-on-NVMe + Yazarken Ön-Isıtma** mimarisi bu darboğazı kırarak **133.4 t/s Prompt • 61 t/s Üretim (`start_vuralai.bat` sunucusu, 20 iş × 3 tur ortalaması) • 15.63x TTFT Hızlanması** ve **-40.4% RAM Tasarrufu** sağlar.
 >
 > **🔒 TİCARİ KULLANIM KAPALIDIR (NON-COMMERCIAL):** Bu yeni motor ve optimizasyon katmanları yalnızca **kişisel, akademik ve ticari olmayan araştırmalar** için ücretsizdir. Ticari lisans ve iş birlikleri için: **[www.vuralai.com](https://www.vuralai.com)**
 >
@@ -21,7 +21,7 @@
 1. **Engram-on-NVMe (`engine/engram_mmap.py`):** 20B Engram N-gram tablosunu VRAM/RAM'e yüklemek yerine `O(1)` FNV-1a hash indeksli `mmap` NVMe deposu + L1 RAM LRU önbelleği ve MTP aday tokenlarıyla asenkron ön-getirme ile yönetir (**385,571.9 lookup/sn** ölçüldü).
 2. **100-Token Dinamik Uzman Önbelleği (`engine/expert_cache.py`):** Sabit "ilk 20 / son 20 katman" bölmesi yerine son 100 token kayan penceresinde LFU+LRU hibrit sıcak/soğuk MoE uzman takibi yapar (**%86.85 VRAM isabet oranı** ölçüldü).
 3. **Prefill-to-Decode VRAM Geri Dönüşümü (`engine/vram_pool.py`):** `Prefill` aşamasındaki geçici tampon belleği `decode` fazına geçerken küçülterek **1,270 MB VRAM** geri kazanır (**+683 ekstra MoE uzman slotu** + KV-cache büyümesi).
-4. **Karma Hassasiyet + 2B MTP + "Sıfır Tekrar" Profili (`configs/profile_rtx3060.json`):** Router (`f16`) ve Attention (`q8_0`) yüksek hassasiyette korunurken MoE uzmanları `IQ3_XS`, KV-cache `q8_0`, örnekleme ise tekrar kırıcı (`temp 0.7`, `DRY 0.8`, `repeat_penalty 1.14`) profiliyle çalışır.
+4. **Karma Hassasiyet + 2B MTP + Örnekleme Profili (`configs/profile_rtx3060.json`):** Router (`f16`) ve Attention (`q8_0`) yüksek hassasiyette korunurken MoE uzmanları `IQ3_XS`, KV-cache `q8_0`, örnekleme ise `temp 0.7`, `top_p 0.9`, `min_p 0.05` ile, **tekrar cezası olmadan** çalışır: ceza açıkken aynen kopyalanması gereken metin de (fatura no, değişken adı, nakarat) bozuluyordu; 20 işte 3'er turda 33/60, kapalıyken 56/60 doğru.
 
 ---
 
@@ -49,7 +49,7 @@
 ## Kurulum ve Test
 
 ```bash
-# 1. Birim ve entegrasyon testleri (6/6 OK)
+# 1. Birim ve entegrasyon testleri (7/7 OK)
 python -m unittest discover -s tests -v
 
 # 2. Donanım ön-kontrolü ve motor mikro-benchmarkları
@@ -104,7 +104,9 @@ Detaylar: [predictive_addon_bench/ADDON_SUMMARY.md](predictive_addon_bench/ADDON
 
 ---
 
-## `LayerSyncSlot` Çift Akışlı Paralel Yürütme & 20.000 Katman Kararlılık Testi
+## Deneysel: `LayerSyncSlot` Çift Akışlı Paralel Yürütme & 20.000 Katman Kararlılık Testi
+
+> **Not:** Bu bir mikro-benchmark'tır. Sayılar modelin tamamında değil, `2048×512`'lik tek bir ağırlık matrisinin art arda çalıştırılmasıyla ölçüldü. `LayerSyncSlot` henüz sunucuya bağlı değildir; aşağıdaki `50.21 t/s` modelin üretim hızı değildir.
 
 `engine/layer_sync_slot.py` modülü ile GPU `Stream 0`'da sıcak uzmanlar hesaplanırken CPU aynı anda `1–3` soğuk uzmanı paralel hesaplar:
 

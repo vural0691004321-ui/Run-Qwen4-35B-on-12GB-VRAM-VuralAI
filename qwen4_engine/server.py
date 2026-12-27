@@ -3,6 +3,7 @@
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import subprocess
 import sys
 
 from .engine import Qwen4TurboEngine
@@ -54,26 +55,15 @@ def make_handler(engine: Qwen4TurboEngine):
             messages = data.get("messages", [])
             prompt = "\n".join(f"{m.get('role','user')}: {m.get('content','')}" for m in messages)
             max_tokens = int(data.get("max_tokens", 128))
-            if engine.gguf_path and engine.llama_bin:
-                text = engine.generate_native(prompt, max_tokens=max_tokens)
-                self._send_json(
-                    200,
-                    {
-                        "object": "chat.completion",
-                        "model": "qwen4-35b-a3b-turbo",
-                        "choices": [{"index": 0, "message": {"role": "assistant", "content": text}}],
-                    },
-                )
-            else:
-                sim = engine.generate_simulated(prompt, max_tokens=max_tokens)
-                self._send_json(
-                    200,
-                    {
-                        "object": "chat.completion",
-                        "model": "qwen4-35b-a3b-turbo",
-                        "choices": [{"index": 0, "message": {"role": "assistant", "content": json.dumps(sim)}}],
-                    },
-                )
+            sim = engine.generate_simulated(prompt, max_tokens=max_tokens)
+            self._send_json(
+                200,
+                {
+                    "object": "chat.completion",
+                    "model": "qwen4-35b-a3b-turbo",
+                    "choices": [{"index": 0, "message": {"role": "assistant", "content": json.dumps(sim)}}],
+                },
+            )
 
         def log_message(self, format: str, *args) -> None:
             return
@@ -88,7 +78,7 @@ def main() -> int:
     parser.add_argument("--ctx", type=int, default=8192)
     parser.add_argument("--engram", default=None, help="Path to Engram binary N-gram store")
     parser.add_argument("--gguf", default=None, help="Optional GGUF weights path")
-    parser.add_argument("--llama-bin", default=None, help="Optional native llama-completion binary")
+    parser.add_argument("--llama-bin", default=None, help="llama-server binary (needed with --gguf)")
     parser.add_argument("--plan-only", action="store_true", help="Print 3-tier placement plan and exit")
     args = parser.parse_args()
 
@@ -109,6 +99,15 @@ def main() -> int:
     if args.plan_only:
         engine.close()
         return 0
+
+    if args.gguf or args.llama_bin:  # the real model: llama-server itself answers on this address
+        print(f"Listening on http://{args.host}:{args.port} once the model is loaded", flush=True)
+        try:
+            return subprocess.call(engine.build_server_args(args.host, args.port))
+        except KeyboardInterrupt:
+            return 0
+        finally:
+            engine.close()
 
     srv = ThreadingHTTPServer((args.host, args.port), make_handler(engine))
     print(f"Listening on http://{args.host}:{args.port}")

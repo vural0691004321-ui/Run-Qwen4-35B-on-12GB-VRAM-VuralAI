@@ -1,13 +1,15 @@
 """Embedded Lightweight Inference Engine for Qwen 4 35B-A3B."""
 
+import json
 import os
-import subprocess
 import time
 from typing import Optional
 
 from .engram_mmap import EngramStore
 from .memory_planner import HardwareSpec, PlacementPlan, Qwen4ArchSpec, build_placement_plan
 from .mtp_speculator import MTPSpeculator
+
+PROFILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "configs", "profile_rtx3060.json")
 
 
 class Qwen4TurboEngine:
@@ -34,39 +36,26 @@ class Qwen4TurboEngine:
             EngramStore(engram_path) if engram_path and os.path.exists(engram_path) else None
         )
 
-    def build_native_launch_args(self, prompt: str, max_tokens: int = 256) -> list[str]:
-        """Generate optimal native ggml/llama runner CLI args from the placement plan."""
+    def build_server_args(self, host: str = "127.0.0.1", port: int = 8095) -> list[str]:
+        """The llama-server command for this placement plan: OpenAI-compatible, loads the model once and keeps it."""
         if not self.llama_bin or not self.gguf_path:
             raise ValueError("llama_bin and gguf_path must be set for native GGUF execution")
-        start = self.plan.vram_moe_layers
-        end = self.arch.num_layers
+        with open(PROFILE, encoding="utf-8") as f:
+            sampling = json.load(f)["zero_repeat_sampling"]
         cmd = [
-            self.llama_bin,
-            "-m",
-            self.gguf_path,
-            "-ngl",
-            "99",
-            "--load-mode",
-            "none",
-            "-c",
-            str(self.ctx_len),
-            "-n",
-            str(max_tokens),
-            "-ctk",
-            "q8_0",
-            "-ctv",
-            "q8_0",
-            "--temp",
-            "0.2",
-            "-no-cnv",
-            "-p",
-            prompt,
+            self.llama_bin, "-m", self.gguf_path, "--alias", "qwen4-35b-a3b-turbo", "--host", host, "--port", str(port),
+            "-ngl", "99", "--load-mode", "none", "-c", str(self.ctx_len), "-np", "1", "-t", str(os.cpu_count() or 8),
+            "-ctk", "q8_0", "-ctv", "q8_0", "--jinja",
         ]
-        if start < end:
-            layers = "|".join(str(i) for i in range(start, end))
-            cmd.extend(["-ot", rf"blk\.({layers})\.ffn_.*_exps\.=CPU"])
-            cmd.extend(["--moe-cache-mib", "1500"])  # hot experts of those layers stay in VRAM: 43 -> 62 t/s
-        return cmd
+        for key, flag in (("temperature", "--temp"), ("top_p", "--top-p"), ("top_k", "--top-k"), ("min_p", "--min-p"),
+                          ("repeat_penalty", "--repeat-penalty"), ("dry_multiplier", "--dry-multiplier")):
+            cmd += [flag, str(sampling[key])]
+        cold = range(self.plan.vram_moe_layers, self.arch.num_layers)
+        in_ram = r".*engram.*=CPU"
+        if cold:
+            in_ram += rf",blk\.({'|'.join(map(str, cold))})\.ffn_.*_exps\.=CPU"
+            cmd += ["--moe-cache-mib", "1500"]  # hot experts of those layers stay in VRAM: 42 -> 60 t/s
+        return cmd + ["-ot", in_ram]
 
     def generate_simulated(self, prompt: str, max_tokens: int = 32) -> dict:
         """Run a deterministic end-to-end Engram + MTP pipeline pass for validation."""
@@ -104,11 +93,6 @@ class Qwen4TurboEngine:
             "mean_tokens_per_step": self.speculator.stats.mean_tokens_per_step,
             "engram_stats": self.engram.stats() if self.engram else None,
         }
-
-    def generate_native(self, prompt: str, max_tokens: int = 256) -> str:
-        """Execute inference via the embedded native CUDA/CPU binary."""
-        cmd = self.build_native_launch_args(prompt, max_tokens=max_tokens)
-        return subprocess.check_output(cmd, text=True, stderr=subprocess.STDOUT)
 
     def close(self) -> None:
         if self.engram:

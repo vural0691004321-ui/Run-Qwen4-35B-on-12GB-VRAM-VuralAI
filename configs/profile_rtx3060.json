@@ -22,9 +22,9 @@
     "top_p": 0.9,
     "top_k": 40,
     "min_p": 0.05,
-    "repeat_penalty": 1.14,
+    "repeat_penalty": 1.0,
     "repeat_last_n": 256,
-    "dry_multiplier": 0.8,
+    "dry_multiplier": 0.0,
     "dry_base": 1.75,
     "dry_allowed_length": 2,
     "dry_penalty_last_n": 1024
