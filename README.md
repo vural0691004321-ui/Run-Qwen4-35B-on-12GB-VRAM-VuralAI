@@ -1,4 +1,8 @@
-# 🚀 YENİ MİMARİ: 35B Qwen 4'ü Sadece 12 GB VRAM'de 61.3 t/s Hızla Çalıştırın (by VuralAI)
+# Run Qwen4-35B-A3B on 12 GB VRAM: llama.cpp setup for RTX 3060 | VuralAI
+
+**English:** One-click local setup that runs Qwen4-35B-A3B on a 12 GB GPU (tested on an RTX 3060 with 32 GB RAM) with llama.cpp. No Ollama needed. Free for noncommercial use only.
+
+**Türkçe:** Qwen4-35B-A3B'yi 12 GB VRAM'li ekran kartında tek tıkla kurup yerel olarak çalıştırın.
 
 ### *Ollama Yok. VRAM Yetmezliği (OOM) Yok. Standart Offload'dan 2.00x Daha Hızlı & %40 Daha Az RAM.*
 
